@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Resume Job Match Advisor",
+  "description": "Upload a LaTeX resume, scrape a job posting, and receive targeted resume tweak recommendations.",
+  "version": "1.0.0",
+  "permissions": ["scripting", "storage", "activeTab"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Resume Job Match Advisor"
+  }
+}

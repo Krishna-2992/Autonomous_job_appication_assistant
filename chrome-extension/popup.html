@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Job Match Advisor</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Resume Job Match</h1>
+      <p class="hint">Upload your LaTeX resume and scrape the current job posting.</p>
+
+      <label class="field">
+        <span>LaTeX resume file</span>
+        <input id="resumeFile" type="file" accept=".tex" />
+      </label>
+
+      <button id="scrapeButton" type="button">Scrape job description</button>
+
+      <label class="field">
+        <span>Job description</span>
+        <textarea id="jobDescription" rows="8" placeholder="Job description will appear here..."></textarea>
+      </label>
+
+      <button id="evaluateButton" type="button">Recommend tweaks</button>
+
+      <div id="status"></div>
+      <div id="result" class="result-panel"></div>
+    </div>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

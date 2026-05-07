@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #12131a;
+}
+
+.container {
+  width: 360px;
+  padding: 18px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.hint {
+  margin: 0 0 16px;
+  color: #555;
+  font-size: 12px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input[type="file"], textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #d7dde9;
+  padding: 10px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#status {
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #333;
+}
+
+.result-panel {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #dde3ee;
+  padding: 12px;
+  min-height: 70px;
+}
+
+.result-panel h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.result-panel p,
+.result-panel li {
+  font-size: 13px;
+  margin: 6px 0;
+}

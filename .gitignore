@@ -67,3 +67,13 @@ data/resume/
 
 # Configuration files that might contain secrets
 config/settings.py
+
+# Additional local artifacts
+.python-version
+.pip-wheel-metadata/
+.mypy_cache/
+.cache/
+*.sqlite3
+*.db
+*.bak
+*.orig

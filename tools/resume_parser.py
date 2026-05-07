@@ -1,34 +1,17 @@
 import re
 import json
 from openai import OpenAI
-from config.settings import DEFAULT_RESUME_PATH, OPENAI_API_KEY
+from config.settings import OPENAI_API_KEY, OPENAI_MODEL
 from datetime import date
 
 client = OpenAI(api_key=OPENAI_API_KEY) if OPENAI_API_KEY else None
 
 
-def parse_resume(file_path=None):
-    print("[Tool] Parsing resume...")
-    target_path = file_path or DEFAULT_RESUME_PATH
-
-    try:
-        with open(target_path, "r") as f:
-            latex_text = f.read()
-
-        cleaned_text = clean_latex(latex_text)
-
-        structured_data = extract_resume_entities(cleaned_text)
-        structured_data["raw_text"] = cleaned_text
-
-        return structured_data
-
-    except Exception as e:
-        print(f"[Resume Parser Error] {e}")
-        return {
-            "skills": [],
-            "experience": "",
-            "education": ""
-        }
+def parse_resume_text(latex_text: str):
+    cleaned_text = clean_latex(latex_text)
+    structured_data = extract_resume_entities(cleaned_text)
+    structured_data["raw_text"] = cleaned_text
+    return structured_data
 
 
 # -------------------------
@@ -86,7 +69,7 @@ Resume:
 
     try:
         response = client.chat.completions.create(
-            model="gpt-5.4",
+            model=OPENAI_MODEL,
             messages=[
                 {"role": "system", "content": "You extract structured resume data."},
                 {"role": "user", "content": prompt}
