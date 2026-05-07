@@ -1,16 +1,8 @@
 from agent.controller import AgentController
 
-
-def evaluate_job_matches(
-    goal: str,
-    location: str = "india",
-    limit: int = 5,
-    resume_path: str | None = None,
-):
+def evaluate_job_description(job_description: str, resume_latex: str):
     controller = AgentController(
-        goal=goal,
-        location=location,
-        limit=limit,
-        resume_path=resume_path,
+        job_description=job_description,
+        resume_latex=resume_latex,
     )
     return controller.run()

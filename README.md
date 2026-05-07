@@ -57,3 +57,15 @@ npm run dev
 ```
 
 The UI expects the API at `http://127.0.0.1:8000` by default.
+
+## Chrome extension
+
+A Chrome extension has been added under `chrome-extension/` to upload a LaTeX resume and scrape the current job posting page. The extension sends the page job description and resume text to a new backend endpoint for targeted resume-taking recommendations.
+
+To use the extension:
+
+1. Start the backend locally with `uvicorn backend.main:app --reload`.
+2. Open Chrome and go to `chrome://extensions`.
+3. Enable "Developer mode".
+4. Click "Load unpacked" and select the `chrome-extension/` folder.
+5. Open a job posting page, click the extension icon, upload your `.tex` resume, scrape the description, and press "Recommend tweaks".
